@@ -2,6 +2,51 @@
 
 Interactive pentesting trainer inspired by Ruby Koans. Each machine teaches the full HTB/OSCP kill chain through progressive, test-driven challenges with contemplative feedback.
 
+## Installation
+
+### Termux (Android)
+
+```bash
+# Option 1: Direct install (recommended)
+pkg install git python
+git clone https://github.com/mrivaslezama/fasttrack.git
+cd fasttrack
+chmod +x install.sh
+./install.sh
+fasttrack
+
+# Option 2: With TUR repository
+pkg install tur-repo
+pkg install fasttrack
+fasttrack
+```
+
+### Linux / macOS
+
+```bash
+git clone https://github.com/mrivaslezama/fasttrack.git
+cd fasttrack
+chmod +x install.sh
+./install.sh
+fasttrack
+```
+
+### pip install
+
+```bash
+git clone https://github.com/mrivaslezama/fasttrack.git
+cd fasttrack
+pip install .
+fasttrack
+```
+
+## Why not `pkg install` from official Termux repos?
+
+Termux's official package repository does not accept pentesting/security training tools. FastTrack is available through:
+- **Termux User Repository (TUR)** - `pkg install tur-repo && pkg install fasttrack`
+- **Direct install** - Clone and run `./install.sh`
+- **pip** - `pip install .`
+
 ## Quick Start
 
 ```bash
