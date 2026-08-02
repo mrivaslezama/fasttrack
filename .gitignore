@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+fasttrack.egg-info/
+*.egg-info/
+progreso.json
+.DS_Store

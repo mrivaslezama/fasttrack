@@ -1,6 +1,6 @@
-# FASTTRACK v2.0 - Professional Cybersecurity Training Platform
+# FASTTRACK v4.0 - Hacking Koans
 
-Virtual Shell Environment with incremental puzzle mechanics.
+Interactive pentesting trainer inspired by Ruby Koans. Each machine teaches the full HTB/OSCP kill chain through progressive, test-driven challenges with contemplative feedback.
 
 ## Quick Start
 
@@ -12,84 +12,101 @@ python3 fasttrack.py
 ## Architecture
 
 ```
-AbstractLevel (Base Class)
-├── Level11  - Linux FS Navigation
-├── Level12  - SUID/Permissions Escalation
-├── Level21  - Crypto Decoding
-├── Level22  - Caesar Brute Force
-├── Level31  - HTTP Header Manipulation
-└── Level32  - Command Injection
-
-VirtualShell  - Command parser (pipes, redirects, complex args)
-VirtualFS     - In-memory filesystem tree
-GameState     - JSON persistence (progreso.json)
+fasttrack.py              Main controller (game loop, menus, persistence)
+core/
+  checkpoint.py           Checkpoint + PentestPhase ABC (ordered objectives)
+  machine.py              Machine + AttackPath + MachineRegistry
+  feedback.py             Koans-style contemplative messages
+  artifacts.py            ArtifactNotebook + pentest report generation
+  virtual_fs.py           In-memory filesystem with SUID/permission support
+  virtual_shell.py        Plugin-based command system with tool simulators
+tools/
+  nmap_sim.py             Nmap port scanner simulator
+  gobuster_sim.py         Directory brute-force simulator
+  curl_sim.py             HTTP client simulator
+  ssh_sim.py              SSH client simulator
+  sqlmap_sim.py           SQL injection scanner simulator
+machines/
+  box_01_pitstop.py       Easy Linux - enumeration, default creds, SUID privesc
+  box_02_cryptolab.py     Easy Crypto - hash cracking, encoding, password spray
+  box_03_webshrine.py     Medium Web - SSRF, WebSocket RCE, PackageKit privesc
+  box_04_shadowrealm.py   Medium Privesc - path traversal, Docker escape
 ```
 
 ## Main Menu Commands
 
 | Command | Description |
 |---------|-------------|
-| `play` | Enter level's Virtual Shell |
-| `tracks` | View all tracks and levels |
-| `status` | Check progress and points |
-| `estudiar` | Study material for current level |
-| `mirar` | Environmental hints |
-| `select` | Choose a specific level |
-| `inventario` | View captured flags |
-| `guardar` | Save progress |
-| `salir` | Exit game |
+| `play [machine]` | Start current or named machine |
+| `machines` | List all machines with difficulty and status |
+| `select` | Choose a machine from the list |
+| `status` | View progress, points, and conquered machines |
+| `flags` | View captured flags |
+| `report` | View pentest reports from conquered machines |
+| `save` | Save progress to disk |
+| `exit` | Exit game (auto-saves) |
 
-## Virtual Shell Commands (Inside `play`)
+## Machine Shell Commands (Inside `play`)
 
-### Track 1 - Linux Pro
+### Pentesting Tools
 ```
-ls [-la] [path]          List directory
-cat <file>               Read file
-find [-name x] [-perm x]  Search files
-grep <pattern>           Search file contents
-head/tail [-n N] <file>  Read file lines
-cd <path>                Change directory
-pwd                      Print working dir
-chmod <perm> <file>      Change permissions
-whoami / id              User info
+nmap [options] <target>       Port scan and service detection
+gobuster dir [options]        Directory brute-forcing
+curl [options] <url>          HTTP requests
+ssh <user>@<host>             SSH connection
+sqlmap [options]              SQL injection testing
 ```
 
-### Track 2 - Crypto Enigma
+### Built-in Commands
 ```
-decode <text> <type>     Decode (base64|hex|rot13)
-encode <text> <type>     Encode (base64|hex|rot13)
-caesar <text> <shift> [decrypt]  Caesar cipher
-bruteforce <text>        Try all 26 shifts
-hash <text> [algo]       Hash (md5|sha1|sha256)
-```
-
-### Track 3 - Web Sandbox
-```
-curl <url> [-H k:v] [-b cookie]  HTTP request
-ping <host>                       Ping host
-submit FLAG{...}                  Submit flag
+ls [-la] [path]               List directory
+cat <file>                    Read file
+find [-name x] [-perm x]      Search files (supports SUID: -perm -4000)
+grep <pattern>                Search file contents
+cd <path>                     Change directory
+pwd                           Print working directory
+whoami / id                   User information
 ```
 
-## Levels and Flags
+### Game Commands
+```
+hints                         Get next progressive hint for current checkpoint
+status                        View phase checkpoints and completion
+kōan                          Receive contemplative wisdom
+notebook / nb                 View pentest notebook
+notebook add <description>    Add entry to notebook
+report                        Generate pentest report
+exit                          Leave current phase
+```
 
-| Level | Topic | Flag |
-|-------|-------|------|
-| 1.1 | Hidden file navigation | `FLAG{n4v1g4t1ng_th3_1nf0d1m3ns10n}` |
-| 1.2 | SUID privilege escalation | `FLAG{p3rm1ss10ns_ar3_th3_k3y_t0_p0w3r}` |
-| 2.1 | Base64/Hex/ROT13 decoding | `FLAG{d3c0d3_th3_s3cr3t_l4ngu4g3}` |
-| 2.2 | Caesar cipher brute force | `FLAG{br34k_th3_c1ph3r_br1ck_by_br1ck}` |
-| 3.1 | HTTP header/cookie bypass | `FLAG{h34d3rs_l13_th3_tr4uth}` |
-| 3.2 | Command injection | `FLAG{1nj3ct1ng_th3_sh3ll_p1p3}` |
+## Machines
 
-## Post-Exploitation Summary
+| ID | Name | Difficulty | Key Techniques |
+|----|------|------------|----------------|
+| box_01 | Pitstop | Easy | Directory enum, default creds, SQLi, SUID backup |
+| box_02 | CryptoLab | Easy | Hash cracking, encoding, password spray |
+| box_03 | WebShrine | Medium | SSRF bypass, Marimo WebSocket RCE, PackageKit race |
+| box_04 | ShadowRealm | Medium | Path traversal, /etc/shadow, Docker escape |
 
-Each flag capture triggers a learning summary with:
-1. Vulnerability exploited
-2. Mitigation (real-world defense)
-3. Key concept mastered
+## Pentest Methodology
+
+Each machine follows the OSCP/HTB kill chain:
+
+1. **Recon** - Port scanning and service discovery
+2. **Enum** - Directory enumeration, credential extraction
+3. **Vuln Assessment** - Identify vulnerabilities and weaknesses
+4. **Exploit** - Gain initial access and capture user flag
+5. **Privesc** - Escalate to root and capture root flag
+6. **Report** - Document findings in pentest notebook
+
+## Koans-Style Learning
+
+- Each checkpoint has 3 tiers of progressive hints
+- Contemplative feedback celebrates completion
+- The notebook system teaches documentation habits
+- Reports follow professional pentest format
 
 ## Requirements
 
-- Python 3.6+
+- Python 3.8+
 - Terminal with ANSI color support
-# fasttrack
