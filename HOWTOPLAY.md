@@ -55,7 +55,7 @@ Type commands like you would on a real pentest:
 |---------|--------------|
 | `hints` | Get the next hint for your current objective |
 | `status` | See all checkpoints and which ones you completed |
-| `kōan` | Get a contemplative message |
+| `koan` | Get a contemplative message |
 | `exit` | Leave the current phase (progress is saved) |
 
 ### 5. Document your work

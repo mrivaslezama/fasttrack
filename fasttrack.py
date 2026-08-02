@@ -324,7 +324,7 @@ def run_machine_shell(machine, phase_name, game_state, registry):
     # Run phase shell
     print(Feedback.phase_intro(phase_name, machine.name))
     print(f"{C.DIM}{phase.get_briefing()}{C.RST}")
-    print(f"{C.DIM}type 'help' for commands, 'exit' to leave, 'kōan' for wisdom{C.RST}")
+    print(f"{C.DIM}type 'help' for commands, 'exit' to leave, 'koan' for wisdom{C.RST}")
     print(f"{C.DIM}checkpoints: {phase.get_progress()[0]}/{phase.get_progress()[1]}{C.RST}\n")
 
     # Set up autocomplete for shell commands
@@ -333,7 +333,7 @@ def run_machine_shell(machine, phase_name, game_state, registry):
         "echo", "whoami", "id", "uname", "chmod", "mkdir", "touch",
         "stat", "wc", "sort", "uniq",
         "nmap", "gobuster", "curl", "ssh", "sqlmap",
-        "notebook", "nb", "report", "hints", "status", "kōan", "koan",
+        "notebook", "nb", "report", "hints", "status", "koan", "koan",
         "exit", "help",
     ]
     def complete(text, state):
@@ -359,7 +359,7 @@ def run_machine_shell(machine, phase_name, game_state, registry):
         if raw.lower() == "exit":
             break
 
-        if raw.lower() == "kōan" or raw.lower() == "koan":
+        if raw.lower() == "koan" or raw.lower() == "koan":
             print(Feedback.get_koan())
             continue
 
@@ -484,7 +484,7 @@ class FastTrack:
   {C.DIM}inside a machine shell:{C.RST}
     {C.GRN}hints{C.RST}             get next hint
     {C.GRN}status{C.RST}             phase checkpoints
-    {C.GRN}kōan{C.RST}               contemplative wisdom
+    {C.GRN}koan{C.RST}               contemplative wisdom
     {C.GRN}notebook{C.RST}           pentest notebook
     {C.GRN}report{C.RST}             generate report
 """)

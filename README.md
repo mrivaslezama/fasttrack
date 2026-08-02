@@ -117,7 +117,7 @@ whoami / id                   User information
 ```
 hints                         Get next progressive hint for current checkpoint
 status                        View phase checkpoints and completion
-kōan                          Receive contemplative wisdom
+koan                          Receive contemplative wisdom
 notebook / nb                 View pentest notebook
 notebook add <description>    Add entry to notebook
 report                        Generate pentest report

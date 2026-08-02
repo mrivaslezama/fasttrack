@@ -107,7 +107,7 @@ class Feedback:
 
     @classmethod
     def get_koan(cls):
-        """Return a random contemplative koan for the 'kōan' command."""
+        """Return a random contemplative koan for the 'koan' command."""
         koans = [
             "The password is not the vulnerability. The assumption that it is secure — that is the vulnerability.",
             "A port open is a question asked. A port closed is a question unanswered.",

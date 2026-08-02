@@ -32,7 +32,7 @@ class VirtualShell:
         "ls", "cat", "find", "grep", "head", "tail", "cd", "pwd",
         "echo", "whoami", "id", "uname", "chmod", "mkdir", "touch",
         "stat", "wc", "sort", "uniq",
-        "help", "exit", "notebook", "kōan", "koan",
+        "help", "exit", "notebook", "koan", "koan",
     ]
 
     def __init__(self, fs, env=None, machine_context=None, on_command=None):
@@ -174,7 +174,7 @@ class VirtualShell:
             "stat": self._stat, "wc": self._wc, "sort": self._sort, "uniq": self._uniq,
             "help": self._help, "exit": self._exit,
             "notebook": self._notebook,
-            "kōan": self._koan, "koan": self._koan,
+            "koan": self._koan, "koan": self._koan,
         }
         return builtins.get(cmd)
 
@@ -436,7 +436,7 @@ class VirtualShell:
             "  chmod <perm> <file>      change permissions\n"
             "  whoami / id              user info\n"
             "  notebook <cmd>           pentest notebook\n"
-            "  kōan                     contemplative hint\n"
+            "  koan                     contemplative hint\n"
             "  help                     this help\n"
             "  exit                     leave shell\n\n"
             f"available tools: {tools}\n"
