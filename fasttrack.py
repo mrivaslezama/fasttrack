@@ -18,11 +18,16 @@ Architecture:
 import os
 import sys
 import json
+import readline
+import rlcompleter
 from datetime import datetime
 
 # ── Path setup ──────────────────────────────────────────────────────────────
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE_DIR)
+
+# Enable readline autocomplete
+readline.parse_and_bind("tab: complete")
 
 from core.virtual_fs import VirtualFS
 from core.virtual_shell import VirtualShell
@@ -321,6 +326,23 @@ def run_machine_shell(machine, phase_name, game_state, registry):
     print(f"{C.DIM}{phase.get_briefing()}{C.RST}")
     print(f"{C.DIM}type 'help' for commands, 'exit' to leave, 'kōan' for wisdom{C.RST}")
     print(f"{C.DIM}checkpoints: {phase.get_progress()[0]}/{phase.get_progress()[1]}{C.RST}\n")
+
+    # Set up autocomplete for shell commands
+    shell_commands = [
+        "ls", "cat", "cd", "pwd", "find", "grep", "head", "tail",
+        "echo", "whoami", "id", "uname", "chmod", "mkdir", "touch",
+        "stat", "wc", "sort", "uniq",
+        "nmap", "gobuster", "curl", "ssh", "sqlmap",
+        "notebook", "nb", "report", "hints", "status", "kōan", "koan",
+        "exit", "help",
+    ]
+    def complete(text, state):
+        if state == 0:
+            readline.set_completer_delims(' \t\n')
+            matches = [c for c in shell_commands if c.startswith(text)]
+            readline.matches = matches
+        return readline.matches[state] if state < len(readline.matches) else None
+    readline.set_completer(complete)
 
     while True:
         try:
