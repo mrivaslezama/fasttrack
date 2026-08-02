@@ -310,6 +310,23 @@ def setup_filesystem(fs):
     )
     fs.touch("/home/admin", "user.txt", "FLAG{d3f4ult_c0d3s_ar3_d34dly}")
 
+    # /backup - accessible at root level
+    fs.touch("/", "backup", is_dir=True)
+    fs.touch(
+        "/backup",
+        "config.ini",
+        "[database]\n"
+        "host=localhost\n"
+        "port=5432\n"
+        "user=admin\n"
+        "password=admin123\n"
+        "dbname=pitstop\n\n"
+        "[admin]\n"
+        "username=admin\n"
+        "password=admin123\n"
+        "role=administrator",
+    )
+
     fs.touch("/var", "www", is_dir=True)
     fs.touch("/var/www", "index.html", "<html><h1>Welcome to Pitstop</h1></html>")
     fs.touch("/var/www", "admin", is_dir=True)
